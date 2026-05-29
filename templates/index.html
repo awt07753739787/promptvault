@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="{{ T('hero_subtitle') }}">
+<meta name="keywords" content="AI prompts, AI art, startup lessons, make money AI, passive income, digital products">
+<title>PromptVault — {{ T('hero_title') }}</title>
+<style>
+  :root {
+    --bg: #f9fafb; --card: #ffffff; --border: #e5e7eb;
+    --text: #111827; --dim: #6b7280; --accent: #6c5ce7; --accent2: #8b7cf0;
+    --red: #ef4444; --green: #10b981; --radius: 12px;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background: var(--bg); color: var(--text); font-family: 'Inter','Segoe UI',system-ui,sans-serif; line-height:1.7; }
+  .container { max-width: 960px; margin:0 auto; padding:0 24px; }
+
+  nav { background:#fff; border-bottom:1px solid var(--border); padding:14px 0; position:sticky; top:0; z-index:10; }
+  nav .container { display:flex; justify-content:space-between; align-items:center; }
+  nav .logo { font-size:20px; font-weight:800; color:var(--accent); text-decoration:none; }
+  nav a { color:var(--dim); text-decoration:none; margin-left:16px; font-size:14px; }
+  nav a:hover { color:var(--accent); }
+
+  .hero { text-align:center; padding:56px 0 40px; }
+  .hero h1 { font-size:36px; font-weight:900; color:#0f172a; }
+  .hero p { color:var(--dim); font-size:18px; margin-top:10px; max-width:600px; margin-left:auto; margin-right:auto; }
+
+  .trust { display:flex; justify-content:center; gap:40px; flex-wrap:wrap; padding:20px 0 36px; font-size:13px; color:var(--dim); }
+
+  .products { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:20px; padding:0 0 40px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:32px; box-shadow:0 1px 3px rgba(0,0,0,0.04); position:relative; display:flex; flex-direction:column; }
+  .card.featured { border:2px solid var(--accent); box-shadow:0 4px 24px rgba(108,92,231,0.10); }
+  .card .badge { position:absolute; top:16px; right:16px; background:var(--accent); color:#fff; font-size:11px; font-weight:700; padding:4px 10px; border-radius:20px; }
+  .card .icon { font-size:40px; margin-bottom:14px; }
+  .card h3 { font-size:18px; margin-bottom:6px; }
+  .card .desc { color:var(--dim); font-size:14px; margin-bottom:16px; line-height:1.6; }
+  .card .features { list-style:none; margin-bottom:24px; flex:1; }
+  .card .features li { font-size:13px; color:var(--dim); padding:4px 0 4px 20px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236c5ce7' stroke-width='3'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E") left 6px no-repeat; }
+  .card .price { font-size:28px; font-weight:900; color:#0f172a; margin-bottom:4px; }
+  .card .price small { font-size:14px; color:var(--dim); font-weight:400; }
+  .card .btn { display:block; width:100%; padding:14px 0; text-align:center; font-weight:700; font-size:16px; border-radius:8px; border:none; cursor:pointer; text-decoration:none; transition:all 0.2s; }
+  .card .btn-primary { background:linear-gradient(135deg, var(--accent), var(--accent2)); color:#fff; }
+  .card .btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 30px rgba(108,92,231,0.3); }
+  .card .btn-primary:disabled { opacity:0.5; cursor:not-allowed; }
+  .bundle-save { color:var(--green); font-size:13px; font-weight:600; margin-bottom:12px; }
+
+  .faq { padding:40px 0; }
+  .faq h2 { font-size:24px; font-weight:800; margin-bottom:24px; }
+  .faq-item { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:20px 24px; margin-bottom:10px; }
+  .faq-item h4 { font-size:15px; margin-bottom:6px; }
+  .faq-item p { color:var(--dim); font-size:14px; }
+
+  footer { text-align:center; padding:40px 0; color:var(--dim); font-size:13px; border-top:1px solid var(--border); margin-top:20px; }
+  .lang-bar { text-align:center; padding:8px 0; font-size:12px; background:#fff; border-bottom:1px solid var(--border); }
+  .lang-bar a { color:var(--dim); text-decoration:none; margin:0 4px; }
+  .lang-bar a:hover, .lang-bar a.active { color:var(--accent); font-weight:700; }
+  .paypal-container { display:none; margin-top:12px; }
+</style>
+</head>
+<body>
+<nav>
+  <div class="container">
+    <a href="/?lang={{ lang }}" class="logo">PromptVault</a>
+    <div>
+      <a href="/?lang={{ lang }}">{{ T('store') }}</a>
+      <a href="/blog?lang={{ lang }}">{{ T('blog') }}</a>
+    </div>
+  </div>
+</nav>
+
+<div class="lang-bar">
+  {% for code, name in LANG_NAMES.items() %}
+  <a href="?lang={{ code }}#products" class="{% if code == lang %}active{% endif %}">{{ name }}</a>
+  {% endfor %}
+</div>
+
+<div class="container">
+  <div class="hero">
+    <h1>{{ T('hero_title') }}</h1>
+    <p>{{ T('hero_subtitle') }}</p>
+  </div>
+
+  <div class="trust">
+    <span>🛡️ {{ T('trust_digital_goods') }}</span>
+    <span>⚡ {{ T('trust_instant_delivery') }}</span>
+    <span>🔒 {{ T('trust_paypal') }}</span>
+    <span>📧 {{ T('trust_support') }}</span>
+  </div>
+
+  <div class="products" id="products">
+    {% for product in products %}
+    <div class="card{% if product.get('featured') %} featured{% endif %}">
+      {% if product.get('featured') %}<span class="badge">{{ T('best_value') }}</span>{% endif %}
+      <div class="icon">{{ product.icon }}</div>
+      <h3>{{ product.name }}</h3>
+      <p class="desc">{{ product.desc }}</p>
+      <ul class="features">
+        {% for f in product.features %}
+        <li>{{ f }}</li>
+        {% endfor %}
+      </ul>
+      {% if product.get('featured') %}
+      <p class="bundle-save">{{ T('bundle_save') }}</p>
+      {% endif %}
+      <div class="price">${{ "%.2f"|format(product.price) }} <small>{{ T('price_label') }}</small></div>
+      <a class="btn btn-primary" href="#" onclick="buyNow('{{ product.id }}'); return false;">{{ T('buy_now') }}</a>
+      <div class="paypal-container" id="paypal-{{ product.id }}"></div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="faq">
+    <h2>{{ T('faq_title') }}</h2>
+    <div class="faq-item"><h4>{{ T('faq_q1') }}</h4><p>{{ T('faq_a1') }}</p></div>
+    <div class="faq-item"><h4>{{ T('faq_q2') }}</h4><p>{{ T('faq_a2') }}</p></div>
+    <div class="faq-item"><h4>{{ T('faq_q3') }}</h4><p>{{ T('faq_a3') }}</p></div>
+    <div class="faq-item"><h4>{{ T('faq_q4') }}</h4><p>{{ T('faq_a4') }}</p></div>
+  </div>
+</div>
+
+<footer>
+  <div class="container"><p>{{ T('footer_text') }} &nbsp;·&nbsp; {{ T('footer_contact') }}</p></div>
+</footer>
+
+<script src="https://www.paypal.com/sdk/js?client-id={{ paypal_client_id }}&currency=USD" data-sdk-integration-source="button-factory"></script>
+<script>
+var activeProductId = null;
+function buyNow(productId) {
+  document.querySelectorAll('.paypal-container').forEach(function(el){ el.style.display = 'none'; });
+  document.querySelectorAll('.btn-primary').forEach(function(b){ b.style.display = ''; });
+  var el = document.getElementById('paypal-' + productId);
+  if (activeProductId === productId && el.style.display === 'block') {
+    el.style.display = 'none'; activeProductId = null; return;
+  }
+  el.style.display = 'block'; activeProductId = productId;
+  var btn = el.closest('.card').querySelector('.btn-primary');
+  btn.style.display = 'none';
+  el.innerHTML = '<p style="font-size:13px;color:var(--dim);margin-bottom:8px;">Pay securely with PayPal</p>';
+  fetch('/api/paypal/create-order', {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({product_id: productId})
+  }).then(function(r){ return r.json(); }).then(function(data){
+    if (data.error) { el.innerHTML = '<p style="color:red">' + data.error + '</p>'; return; }
+    paypal.Buttons({
+      createOrder: function(){ return data.id; },
+      onApprove: function(d){
+        return fetch('/api/paypal/capture-order', {
+          method:'POST', headers:{'Content-Type':'application/json'},
+          body: JSON.stringify({order_id: data.id})
+        }).then(function(r){ return r.json(); }).then(function(result){
+          if (result.status === 'completed') {
+            window.location.href = '/download/' + result.download_token + '?lang={{ lang }}';
+          }
+        });
+      },
+      onError: function(err){ el.innerHTML = '<p style="color:red">Payment failed. Please try again.</p>'; }
+    }).render('#paypal-' + productId);
+  }).catch(function(err){
+    el.innerHTML = '<p style="color:red">Unable to create order. Please refresh and try again.</p>';
+  });
+}
+</script>
+</body>
+</html>

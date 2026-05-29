@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.env
+orders.json
+monitor_log.json
+sales.log
+.vscode/
+*.db

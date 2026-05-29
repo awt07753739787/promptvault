@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="{{ post.excerpt }}">
+<title>{{ post.title }} — PromptVault</title>
+<style>
+  :root { --bg:#f9fafb; --card:#fff; --border:#e5e7eb; --text:#111827; --dim:#6b7280; --accent:#6c5ce7; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--text); font-family:'Inter','Segoe UI',system-ui,sans-serif; line-height:1.85; }
+  .container { max-width:750px; margin:0 auto; padding:0 24px; }
+  nav { background:#fff; border-bottom:1px solid var(--border); padding:14px 0; }
+  nav .container { display:flex; justify-content:space-between; align-items:center; }
+  nav .logo { font-size:20px; font-weight:800; color:var(--accent); text-decoration:none; }
+  nav a { color:var(--dim); text-decoration:none; margin-left:16px; font-size:14px; }
+  nav a:hover { color:var(--accent); }
+  article { padding:48px 0; }
+  article h1 { font-size:36px; font-weight:900; line-height:1.25; margin-bottom:12px; color:#0f172a; }
+  article .meta { color:var(--dim); font-size:14px; margin-bottom:36px; }
+  article .content { font-size:17px; line-height:1.9; }
+  article .content h2 { font-size:24px; margin:36px 0 12px; }
+  article .content h3 { font-size:19px; margin:28px 0 8px; }
+  article .content p { margin-bottom:18px; }
+  article .content ul, article .content ol { margin:12px 0 18px 24px; }
+  article .content li { margin-bottom:6px; }
+  article .content code { background:#f3f4f6; padding:2px 6px; border-radius:4px; font-size:14px; }
+  .cta { background:linear-gradient(135deg, #6c5ce7, #8b7cf0); color:#fff; padding:28px 32px; border-radius:12px; text-align:center; margin:40px 0; }
+  .cta h3 { font-size:20px; margin-bottom:8px; }
+  .cta p { color:rgba(255,255,255,0.85); margin-bottom:18px; font-size:15px; }
+  .cta a { display:inline-block; padding:14px 36px; background:#fff; color:var(--accent); border-radius:8px; font-weight:700; text-decoration:none; font-size:15px; }
+  footer { text-align:center; padding:48px 0; color:var(--dim); font-size:13px; border-top:1px solid var(--border); }
+  .lang-bar { text-align:center; padding:12px 0; font-size:12px; }
+  .lang-bar a { color:var(--dim); text-decoration:none; margin:0 4px; }
+  .lang-bar a:hover, .lang-bar a.active { color:var(--accent); font-weight:700; }
+</style>
+</head>
+<body>
+<nav>
+  <div class="container">
+    <a href="/?lang={{ lang }}" class="logo">PromptVault</a>
+    <div>
+      <a href="/?lang={{ lang }}">{{ T('store') }}</a>
+      <a href="/blog?lang={{ lang }}">{{ T('blog') }}</a>
+    </div>
+  </div>
+</nav>
+<article>
+  <div class="container">
+    <h1>{{ post.title }}</h1>
+    <div class="meta">{{ post.date }}{% if post.category %} · {{ post.category }}{% endif %}</div>
+    <div class="content">{{ post.body_html|safe }}</div>
+    {% if post.related_product %}
+    <div class="cta">
+      <h3>{{ T('blog_cta_title') }}</h3>
+      <p>{{ T('blog_cta_desc') }}</p>
+      <a href="/?lang={{ lang }}#products">{{ T('blog_browse_products') }}</a>
+    </div>
+    {% endif %}
+  </div>
+</article>
+<div class="lang-bar">
+  {% for code, name in LANG_NAMES.items() %}
+  <a href="?lang={{ code }}" class="{% if code == lang %}active{% endif %}">{{ name }}</a>
+  {% endfor %}
+</div>
+<footer><div class="container">&copy; 2026 PromptVault</div></footer>
+</body>
+</html>

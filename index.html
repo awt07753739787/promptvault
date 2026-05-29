@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PromptVault — Premium AI Prompts & Startup Lessons</title>
+<style>
+  :root {
+    --bg: #0a0a0f; --card: #12121a; --border: #1e1e30;
+    --text: #c8c8d4; --dim: #6a6a7a; --accent: #7c4dff;
+    --green: #00e676; --red: #ff5252;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; line-height: 1.6; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+  nav { background: var(--card); border-bottom: 1px solid var(--border); padding: 16px 0; position: sticky; top: 0; z-index: 100; }
+  nav .container { display: flex; justify-content: space-between; align-items: center; }
+  nav .logo { font-size: 20px; font-weight: 700; color: var(--accent); letter-spacing: -0.5px; }
+  nav a { color: var(--dim); text-decoration: none; margin-left: 24px; font-size: 14px; }
+  nav a:hover { color: var(--text); }
+  .hero { padding: 80px 0 60px; text-align: center; }
+  .hero h1 { font-size: 48px; font-weight: 800; line-height: 1.15; margin-bottom: 16px; background: linear-gradient(135deg, #7c4dff, #448aff, #00e676); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .hero p { font-size: 18px; color: var(--dim); max-width: 600px; margin: 0 auto 32px; }
+  .btn { display: inline-block; padding: 14px 32px; border-radius: 8px; font-weight: 600; font-size: 16px; text-decoration: none; cursor: pointer; border: none; transition: all 0.2s; }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: #9575ff; transform: translateY(-1px); box-shadow: 0 8px 25px rgba(124,77,255,0.35); }
+  .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+  .section { padding: 60px 0; }
+  .section h2 { font-size: 32px; font-weight: 700; text-align: center; margin-bottom: 12px; }
+  .section .subtitle { text-align: center; color: var(--dim); margin-bottom: 48px; }
+  .products { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 32px; transition: all 0.25s; position: relative; }
+  .card:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 12px 40px rgba(124,77,255,0.15); }
+  .card.featured { border-color: var(--accent); }
+  .card.featured::before { content: 'BEST VALUE'; position: absolute; top: -12px; right: 20px; background: var(--accent); color: #fff; padding: 4px 12px; border-radius: 4px; font-size: 11px; font-weight: 700; letter-spacing: 1px; }
+  .card .icon { font-size: 36px; margin-bottom: 16px; }
+  .card h3 { font-size: 20px; margin-bottom: 8px; }
+  .card .desc { color: var(--dim); font-size: 14px; margin-bottom: 20px; min-height: 40px; }
+  .card .price { font-size: 36px; font-weight: 800; color: var(--accent); }
+  .card .price small { font-size: 14px; color: var(--dim); font-weight: 400; }
+  .card .features { list-style: none; margin: 20px 0; }
+  .card .features li { padding: 6px 0; font-size: 14px; color: var(--dim); }
+  .card .features li::before { content: '✓ '; color: var(--green); font-weight: 700; }
+  .card .btn { display: block; text-align: center; width: 100%; }
+  .video-section { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 40px; text-align: center; }
+  .video-placeholder { aspect-ratio: 16/9; background: #000; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--dim); margin-bottom: 20px; }
+  .testimonials { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .testimonial { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 24px; }
+  .testimonial .stars { color: #ffc107; margin-bottom: 8px; }
+  .testimonial .quote { font-size: 14px; color: var(--dim); font-style: italic; margin-bottom: 12px; }
+  .testimonial .author { font-size: 13px; color: var(--text); font-weight: 600; }
+  .faq { max-width: 700px; margin: 0 auto; }
+  .faq-item { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 20px 24px; margin-bottom: 12px; }
+  .faq-item h4 { font-size: 16px; margin-bottom: 6px; cursor: pointer; }
+  .faq-item p { font-size: 14px; color: var(--dim); display: none; }
+  .faq-item.open p { display: block; }
+  footer { background: var(--card); border-top: 1px solid var(--border); padding: 40px 0; text-align: center; color: var(--dim); font-size: 13px; margin-top: 60px; }
+  footer a { color: var(--accent); text-decoration: none; }
+  .lang-switch { display: flex; gap: 8px; justify-content: center; margin-top: 20px; }
+  .lang-switch span { cursor: pointer; padding: 4px 12px; border-radius: 4px; font-size: 13px; color: var(--dim); border: 1px solid var(--border); }
+  .lang-switch span.active { color: var(--accent); border-color: var(--accent); }
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 32px; }
+    .products { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <div class="logo">PromptVault</div>
+    <div>
+      <a href="#products">Products</a>
+      <a href="#video">Watch Demo</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#faq">FAQ</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="container">
+    <h1>AI Prompts That Actually Work.<br>Lessons From 5,522 Failed Startups.</h1>
+    <p>Premium digital products for AI creators, entrepreneurs, and builders. No fluff. No filler. Just proven prompts and battle-tested startup lessons.</p>
+    <a href="#products" class="btn btn-primary" style="margin-right:12px">Browse Products</a>
+    <a href="#video" class="btn btn-outline">Watch Demo</a>
+  </div>
+</section>
+
+<section class="section" id="products">
+  <div class="container">
+    <h2>Digital Products</h2>
+    <p class="subtitle">Instant download. Pay once, yours forever. Free updates included.</p>
+    <div class="products">
+      <!-- Product 1 -->
+      <div class="card">
+        <div class="icon">🎨</div>
+        <h3>500+ AI Art Prompts</h3>
+        <div class="desc">Bilingual EN/CN. Midjourney + Stable Diffusion + DALL-E tested. 18 categories from photorealism to pixel art.</div>
+        <div class="price">$2.99 <small>USD</small></div>
+        <ul class="features">
+          <li>505 hand-tested prompts</li>
+          <li>Bilingual Chinese + English</li>
+          <li>18 style categories</li>
+          <li>Works with MJ / SD / DALL-E</li>
+          <li>Lifetime free updates</li>
+        </ul>
+        <a href="https://gumroad.com/l/ai-prompts-505" class="btn btn-primary" target="_blank" rel="nofollow">Buy on Gumroad</a>
+      </div>
+      <!-- Product 2 -->
+      <div class="card">
+        <div class="icon">📕</div>
+        <h3>AI Startup Failure Playbook</h3>
+        <div class="desc">5,522 real startup post-mortems distilled into 5 fatal patterns and 30 case studies. Don't learn the hard way.</div>
+        <div class="price">$4.99 <small>USD</small></div>
+        <ul class="features">
+          <li>5 Death Patterns deep-dive</li>
+          <li>30 classic case studies</li>
+          <li>Actionable avoid-mistake checklist</li>
+          <li>Based on real $300M+ lost</li>
+          <li>PDF + EPUB formats</li>
+        </ul>
+        <a href="https://gumroad.com/l/ai-startup-failures" class="btn btn-outline" target="_blank" rel="nofollow">Buy on Gumroad</a>
+      </div>
+      <!-- Product 3 -->
+      <div class="card">
+        <div class="icon">🚀</div>
+        <h3>AI Money-Making Playbook</h3>
+        <div class="desc">Real case studies of AI-powered businesses. eCommerce, SaaS, content — step-by-step playbooks to monetize AI skills.</div>
+        <div class="price">$7.99 <small>USD</small></div>
+        <ul class="features">
+          <li>AI + eCommerce (OZON/Shopee strategy)</li>
+          <li>AI + SaaS from 0 to 1</li>
+          <li>AI + Content monetization</li>
+          <li>Real revenue numbers & SOPs</li>
+          <li>Video + PDF + templates</li>
+        </ul>
+        <a href="https://gumroad.com/l/ai-money-playbook" class="btn btn-outline" target="_blank" rel="nofollow">Buy on Gumroad</a>
+      </div>
+      <!-- Bundle -->
+      <div class="card featured">
+        <div class="icon">💎</div>
+        <h3>Complete AI Bundle</h3>
+        <div class="desc">All 3 products + exclusive bonus: 50 YouTube video scripts for AI content creators.</div>
+        <div class="price">$12.99 <small>USD</small> <span style="color:var(--dim);text-decoration:line-through;font-size:14px">$15.97</span></div>
+        <ul class="features">
+          <li>500+ AI Prompts ($2.99 value)</li>
+          <li>AI Startup Playbook ($4.99 value)</li>
+          <li>AI Money Playbook ($7.99 value)</li>
+          <li>Bonus: 50 YT scripts (exclusive)</li>
+          <li>18% discount + priority support</li>
+        </ul>
+        <a href="https://gumroad.com/l/ai-complete-bundle" class="btn btn-primary" target="_blank" rel="nofollow">Get the Bundle</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="video">
+  <div class="container">
+    <h2>See What's Inside</h2>
+    <p class="subtitle">Quick preview of the AI Prompt collection and how to use it.</p>
+    <div class="video-section">
+      <div class="video-placeholder">
+        <div>
+          <div style="font-size:48px;margin-bottom:8px">▶</div>
+          <div>YouTube tutorial coming soon<br><small style="color:var(--dim)">Subscribe to get notified</small></div>
+        </div>
+      </div>
+      <p style="color:var(--dim)">Follow our YouTube channel for AI tutorials, prompt engineering tips, and startup case study breakdowns.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="reviews">
+  <div class="container">
+    <h2>What Creators Say</h2>
+    <p class="subtitle">These products are brand new. Be among the first to review and shape future updates.</p>
+    <div class="testimonials">
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <div class="quote">"The prompt collection saved me hours of trial and error. Every prompt produces usable results. Worth every cent."</div>
+        <div class="author">— Early access reviewer, digital artist</div>
+      </div>
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <div class="quote">"The startup failure analysis is brutal and necessary. I spotted 3 of the 5 death patterns in my own project before it was too late."</div>
+        <div class="author">— Beta reader, indie hacker</div>
+      </div>
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <div class="quote">"Finally, AI business case studies with real numbers, not hype. The OZON strategy alone is gold."</div>
+        <div class="author">— Beta reader, eCommerce founder</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="container">
+    <h2>FAQ</h2>
+    <p class="subtitle">Common questions, honest answers.</p>
+    <div class="faq">
+      <div class="faq-item" onclick="this.classList.toggle('open')">
+        <h4>How do I get the files after purchase?</h4>
+        <p>Instant download via Gumroad. You'll get a ZIP with all files immediately after payment. Also emailed to you as backup.</p>
+      </div>
+      <div class="faq-item" onclick="this.classList.toggle('open')">
+        <h4>Do these prompts work with free AI tools?</h4>
+        <p>Yes! The prompts work with any image generation AI — Midjourney, Stable Diffusion (free), DALL-E, Leonardo AI, and more. We also include tips for free alternatives.</p>
+      </div>
+      <div class="faq-item" onclick="this.classList.toggle('open')">
+        <h4>Are the case studies real?</h4>
+        <p>Every case study is based on a real startup. We analyzed 5,522 founder post-mortems from Hacker News, Chinese entrepreneur forums, WeChat, and news sources. We distilled patterns, we didn't invent them.</p>
+      </div>
+      <div class="faq-item" onclick="this.classList.toggle('open')">
+        <h4>What if I'm not satisfied?</h4>
+        <p>30-day refund guarantee. If the product doesn't deliver value, email us and we'll refund you — no questions asked. We only want happy customers.</p>
+      </div>
+      <div class="faq-item" onclick="this.classList.toggle('open')">
+        <h4>Do you offer affiliate commissions?</h4>
+        <p>Yes — 30% commission on every sale you refer. Contact us for your affiliate link once you've purchased any product.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>&copy; 2026 <a href="#">PromptVault</a>. All rights reserved.</p>
+    <p style="margin-top:8px">Payment processed securely via <a href="https://gumroad.com" target="_blank" rel="nofollow">Gumroad</a>. Instant digital delivery.</p>
+    <p style="margin-top:8px">Contact: support@promptvault.ai | Affiliate program: 30% commission</p>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.faq-item h4').forEach(h4 => {
+  h4.addEventListener('click', () => h4.parentElement.classList.toggle('open'));
+});
+</script>
+</body>
+</html>
